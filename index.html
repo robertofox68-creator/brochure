@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agricoltori in Cilento - Benvenuto a Casa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+            scroll-behavior: smooth;
+        }
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+        .product-card {
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid transparent;
+        }
+        .product-card.selected {
+            border-color: #16a34a;
+            background-color: #f0fdf4;
+            transform: scale(1.02);
+        }
+        .whatsapp-btn {
+            background-color: #25D366;
+            box-shadow: 0 4px 14px 0 rgba(37, 211, 102, 0.39);
+        }
+        .checkbox-custom {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #d1d5db;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        .selected .checkbox-custom {
+            background-color: #16a34a;
+            border-color: #16a34a;
+        }
+        .selected .checkbox-custom::after {
+            content: '✓';
+            color: white;
+            font-weight: bold;
+        }
+        .page-transition {
+            display: none;
+        }
+        .page-active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="text-gray-800 pb-40">
+
+    <!-- Header Fisso -->
+    <header class="bg-green-900 text-white py-6 px-6 text-center sticky top-0 z-50 shadow-md">
+        <h1 class="text-2xl font-bold tracking-tight">Agricoltori in Cilento</h1>
+        <nav class="flex justify-center space-x-6 mt-3 text-xs uppercase tracking-widest font-semibold">
+            <button onclick="showPage('prodotti')" id="nav-prodotti" class="text-yellow-400 border-b border-yellow-400 pb-1">Prodotti</button>
+            <button onclick="showPage('ospitalita')" id="nav-ospitalita" class="hover:text-yellow-400 transition pb-1">Vieni a Trovarci</button>
+        </nav>
+    </header>
+
+    <!-- PAGINA 1: PRODOTTI -->
+    <div id="page-prodotti" class="page-transition page-active">
+        <!-- Benvenuto Personalizzato -->
+        <section class="py-12 px-6 max-w-2xl mx-auto text-center">
+            <span class="text-yellow-600 font-bold uppercase text-xs tracking-widest">Benvenuto Roberto</span>
+            <h2 class="text-3xl md:text-4xl text-green-900 mt-2 mb-4 leading-tight">I sapori delle nostre famiglie</h2>
+            <p class="text-gray-600 leading-relaxed font-light">
+                È un piacere averti con noi. In questa vetrina abbiamo selezionato le eccellenze di <strong>San Mauro Cilento</strong>. Scegli i prodotti che ami: ogni acquisto sostiene la nostra comunità agricola locale.
+            </p>
+        </section>
+
+        <!-- Vetrina Prodotti -->
+        <section class="px-6 grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            
+            <!-- Olio -->
+            <div class="product-card bg-white rounded-2xl shadow-sm p-5 flex items-center space-x-4 border border-gray-100" onclick="toggleSelect(this, 'Olio Premium')">
+                <div class="w-24 h-24 flex-shrink-0 rounded-xl overflow-hidden bg-gray-50 border border-gray-100">
+                    <img src="https://scontent-mxp1-1.xx.fbcdn.net/v/t39.30808-6/637724582_10232938194142127_5674159923673722894_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=13d280&_nc_ohc=D75w_ENj6yMQ7kNvwF_shnE&_nc_oc=AdlHQE9GKtAQOyoKM_PTR_FnqCdHXd4hag_IPjgNEFo8WRpDfGtg8mqlKixzklY9KV4&_nc_zt=23&_nc_ht=scontent-mxp1-1.xx&_nc_gid=TNEf_ZfHOaGTvn-aufy96Q&oh=00_AfsK16DtzJLk4TTb_fLaN1yeaqQihwRQIXwuPsC2sT54Ww&oe=699EC3C1" class="w-full h-full object-cover" alt="">
+                </div>
+                <div class="flex-grow">
+                    <h3 class="font-bold text-green-900 text-xl">Olio Premium</h3>
+                    <p class="text-sm text-gray-500">L'oro verde di San Mauro</p>
+                </div>
+                <div class="checkbox-custom"></div>
+            </div>
+
+            <!-- Fichi -->
+            <div class="product-card bg-white rounded-2xl shadow-sm p-5 flex items-center space-x-4 border border-gray-100" onclick="toggleSelect(this, 'Fichi Bianchi')">
+                <div class="w-24 h-24 flex-shrink-0 rounded-xl overflow-hidden bg-gray-50 border border-gray-100">
+                    <img src="https://scontent-mxp2-1.xx.fbcdn.net/v/t39.30808-6/638301377_10232938197662215_7363844807112331217_n.jpg?_nc_cat=111&ccb=1-7&_nc_sid=13d280&_nc_ohc=bKpMHgEBTUAQ7kNvwF6G26T&_nc_oc=AdkSnlk8JrkC3DmOFTab4a4G9bb__313qdPMwbGw6EkzqUamzLfd8ga9MqrA0UvV5wc&_nc_zt=23&_nc_ht=scontent-mxp2-1.xx&_nc_gid=_797Y_hIXg5R0zyzrowzag&oh=00_Afsgl9XNbtleUHFkawILXtO8l_nq-4Bot5Bpo146r-NSAw&oe=699E9621" class="w-full h-full object-cover" alt="">
+                </div>
+                <div class="flex-grow">
+                    <h3 class="font-bold text-green-900 text-xl">Fichi Bianchi</h3>
+                    <p class="text-sm text-gray-500">Dolcezza essiccata al sole</p>
+                </div>
+                <div class="checkbox-custom"></div>
+            </div>
+
+            <!-- Miele -->
+            <div class="product-card bg-white rounded-2xl shadow-sm p-5 flex items-center space-x-4 border border-gray-100" onclick="toggleSelect(this, 'Miele Artigianale')">
+                <div class="w-24 h-24 flex-shrink-0 rounded-xl overflow-hidden bg-gray-50 border border-gray-100">
+                    <img src="https://scontent-mxp1-1.xx.fbcdn.net/v/t39.30808-6/637702320_10232938199142252_2624596956760431697_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=13d280&_nc_ohc=fwbgUX-M34kQ7kNvwFSFpZk&_nc_oc=AdmraIZJsdPT1iS537vRVyU8GLhAtfKTVCQDuDRRlUw8DX3g4WTPFWk8-D-i62Ge7bg&_nc_zt=23&_nc_ht=scontent-mxp1-1.xx&_nc_gid=ixk39hNvBMkyCdWiSktUhg&oh=00_Afs4cFGkHKnryuownDpuqewRLQlvPKamF75CxbeDyc95qw&oe=699EC849" class="w-full h-full object-cover" alt="">
+                </div>
+                <div class="flex-grow">
+                    <h3 class="font-bold text-green-900 text-xl">Miele Puro</h3>
+                    <p class="text-sm text-gray-500">Nettare naturale incontaminato</p>
+                </div>
+                <div class="checkbox-custom"></div>
+            </div>
+
+            <!-- Marmellate -->
+            <div class="product-card bg-white rounded-2xl shadow-sm p-5 flex items-center space-x-4 border border-gray-100" onclick="toggleSelect(this, 'Marmellate Artigianali')">
+                <div class="w-24 h-24 flex-shrink-0 rounded-xl overflow-hidden bg-gray-50 border border-gray-100">
+                    <img src="https://scontent-mxp1-1.xx.fbcdn.net/v/t39.30808-6/615960854_10232532428278234_8557688091948940765_n.webp?stp=dst-jpg_tt6&_nc_cat=107&ccb=1-7&_nc_sid=13d280&_nc_ohc=qLOPhESqP80Q7kNvwHHkKJo&_nc_oc=AdlfsS6laJtcJaYzMmR2_yjEqwwqi8u7Bb-ETaafnZbxP4YQnmtixId9fgZxqkNEXcI&_nc_zt=23&_nc_ht=scontent-mxp1-1.xx&_nc_gid=oelOc1ScTZdg9eqr0scrCw&oh=00_AfvZMO_9iCk7p9EaKKbNJsaW5dp-ad_Va5jGIzR17P5rmw&oe=699EA6A0" class="w-full h-full object-cover" alt="">
+                </div>
+                <div class="flex-grow">
+                    <h3 class="font-bold text-green-900 text-xl">Marmellate</h3>
+                    <p class="text-sm text-gray-500">Frutta colta a mano</p>
+                </div>
+                <div class="checkbox-custom"></div>
+            </div>
+        </section>
+        
+        <!-- CTA Ospitalità -->
+        <div class="text-center mt-16 px-6">
+            <div class="bg-yellow-50 border border-yellow-200 rounded-2xl p-6 max-w-lg mx-auto">
+                <p class="text-green-800 font-semibold mb-3">Sapevi che puoi venire a trovarci?</p>
+                <button onclick="showPage('ospitalita')" class="bg-green-800 text-white px-8 py-3 rounded-full font-bold shadow-md hover:bg-green-700 transition">
+                    Scopri l'Ospitalità Gratuita
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGINA 2: OSPITALITÀ E TERRITORIO -->
+    <div id="page-ospitalita" class="page-transition px-6 py-12 max-w-4xl mx-auto">
+        <div class="text-center mb-12">
+            <h2 class="text-4xl text-green-900 mb-4 tracking-tight">Vivi il Cilento con noi</h2>
+            <div class="w-20 h-1 bg-yellow-500 mx-auto mb-6"></div>
+            <p class="text-gray-600 text-lg leading-relaxed max-w-2xl mx-auto">
+                Ti invitiamo a essere nostro ospite! Partecipa alla vita dell'azienda: dalla raccolta dei fichi alla cura degli ulivi. **Sarai ospitato gratuitamente** nelle nostre strutture rurali.
+            </p>
+        </div>
+
+        <!-- Gallery Casette Rurali -->
+        <h3 class="text-2xl font-bold text-green-900 mb-6 border-l-4 border-yellow-500 pl-4">Le nostre Casette in Campagna</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+            <div class="group">
+                <div class="rounded-2xl overflow-hidden shadow-xl bg-white aspect-video relative">
+                    <img src="https://scontent-mxp1-1.xx.fbcdn.net/v/t39.30808-6/639676758_10232940978731740_1896340537215718513_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=13d280&_nc_ohc=lzFiVb2PL_8Q7kNvwGgeSKL&_nc_oc=AdnMh5yvX8LJL7puxD_Jz08U0ggtV94FUJxBNOJzCT0MuzWTT45g3e0DF9uMH7u1dYE&_nc_zt=23&_nc_ht=scontent-mxp1-1.xx&_nc_gid=dGqDF8ZFEGlzTrxPww-5fw&oh=00_AftZhYh5JuoHq06JdiXk1YLYs5kRFp5rWaRNEcMIrBujDA&oe=699E9E7A" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" alt="">
+                    <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/60 to-transparent">
+                        <p class="text-white text-sm font-semibold">Pace e silenzio nel verde</p>
+                    </div>
+                </div>
+            </div>
+            <div class="group">
+                <div class="rounded-2xl overflow-hidden shadow-xl bg-white aspect-video relative">
+                    <img src="https://scontent-mxp2-1.xx.fbcdn.net/v/t39.30808-6/637723055_10232940979131750_8157793274475872940_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=13d280&_nc_ohc=6kH36gQVyo4Q7kNvwFjwu5o&_nc_oc=Adlm99SW-gLnRUgQBL55vY3GLjD9ebEJ0ZpdTvZLfJtUZVncPfthyJEganluLT29mkk&_nc_zt=23&_nc_ht=scontent-mxp2-1.xx&_nc_gid=qxUyXNhLb8wgSSr1jpmXIw&oh=00_Afse6He_2X0OLBWLzNYC_UD1OClaICbU35c2sCRZlSrISw&oe=699EB01F" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" alt="[Image of Panorama]">
+                    <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/60 to-transparent">
+                        <p class="text-white text-sm font-semibold">Casette off-grid e convivialità</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Attrazioni Locali -->
+        <h3 class="text-2xl font-bold text-green-900 mb-6 border-l-4 border-yellow-500 pl-4">Cosa vedere nei dintorni</h3>
+        <div class="bg-white rounded-3xl p-8 shadow-sm border border-gray-100">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="text-4xl mb-3">🌊</div>
+                    <h4 class="font-bold text-green-800 mb-1">Bandiera Blu</h4>
+                    <p class="text-xs text-gray-500">Il mare più limpido d'Italia a pochi minuti.</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl mb-3">🏺</div>
+                    <h4 class="font-bold text-green-800 mb-1">Cultura</h4>
+                    <p class="text-xs text-gray-500">Templi di Paestum e Certosa di Padula.</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl mb-3">🥾</div>
+                    <h4 class="font-bold text-green-800 mb-1">Natura</h4>
+                    <p class="text-xs text-gray-500">Trekking nel Parco Nazionale del Cilento.</p>
+                </div>
+            </div>
+        </div>
+
+        <button onclick="showPage('prodotti')" class="mt-12 w-full border-2 border-green-800 text-green-800 py-4 rounded-2xl font-bold hover:bg-green-50 transition duration-300">
+            ← Torna ai Prodotti Artigianali
+        </button>
+    </div>
+
+    <!-- Barra WhatsApp Dinamica -->
+    <div class="fixed bottom-0 left-0 w-full bg-white/95 backdrop-blur-md p-6 border-t border-gray-200 text-center shadow-[0_-5px_25px_rgba(0,0,0,0.1)] z-40">
+        <div class="max-w-md mx-auto">
+            <a id="wa-final-link" href="https://wa.me/393515009647?text=Ciao%20Roberto,%20vorrei%20informazioni%20sulle%20offerte." 
+               class="whatsapp-btn inline-flex items-center justify-center w-full py-5 text-white font-bold rounded-2xl text-lg transition-all hover:scale-[1.03] active:scale-95">
+                <svg class="w-6 h-6 mr-3 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-2.202 0-3.984 1.782-3.984 3.984 0 .736.202 1.425.551 2.016l-.582 2.126 2.183-.573c.567.31 1.215.49 1.904.49 2.201 0 3.983-1.782 3.983-3.984 0-2.202-1.782-3.984-3.983-3.984zm2.747 5.567c-.114.19-.447.305-.838.114-.39-.19-1.631-.603-1.871-.692-.24-.089-.414-.133-.588.133-.174.267-.674.847-.826 1.015-.152.169-.304.19-.694 0-.39-.19-1.644-.606-2.253-1.149-.474-.423-.793-.945-.886-1.104-.093-.159-.01-.245.069-.336.071-.082.159-.19.239-.285.08-.095.106-.159.159-.266.053-.106.027-.2-.013-.305-.04-.106-.374-.903-.513-1.237-.135-.326-.271-.282-.374-.287l-.319-.004c-.109 0-.285.041-.435.204-.15.163-.571.558-.571 1.36s.584 1.577.665 1.686c.081.109 1.15 1.755 2.785 2.46.389.167.692.267.928.343.39.124.746.106 1.026.064.313-.047.962-.394 1.099-.775.137-.381.137-.707.096-.775-.04-.067-.151-.108-.337-.202z"/><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm.017 17.396c-1.017 0-2.013-.273-2.882-.791l-2.073.544.554-2.023c-.568-.888-.868-1.921-.868-2.984 0-3.118 2.536-5.654 5.654-5.654 1.511 0 2.932.59 3.999 1.657 1.067 1.068 1.656 2.489 1.656 4s-.589 2.933-1.656 3.999c-1.067 1.068-2.488 1.656-3.999 1.656z"/></svg>
+                CHIEDI OFFERTA O VISITA
+            </a>
+        </div>
+    </div>
+
+    <script>
+        let selectedProducts = [];
+        let currentPage = 'prodotti';
+
+        function showPage(pageId) {
+            currentPage = pageId;
+            
+            // Gestione visibilità pagine
+            document.querySelectorAll('.page-transition').forEach(page => {
+                page.classList.remove('page-active');
+            });
+            document.getElementById('page-' + pageId).classList.add('page-active');
+            
+            // Gestione stile navigazione
+            document.querySelectorAll('nav button').forEach(btn => {
+                btn.classList.remove('text-yellow-400', 'border-b', 'border-yellow-400');
+            });
+            document.getElementById('nav-' + pageId).classList.add('text-yellow-400', 'border-b', 'border-yellow-400');
+            
+            window.scrollTo(0, 0);
+            updateLink();
+        }
+
+        function toggleSelect(element, productName) {
+            element.classList.toggle('selected');
+            
+            if (element.classList.contains('selected')) {
+                selectedProducts.push(productName);
+            } else {
+                selectedProducts = selectedProducts.filter(item => item !== productName);
+            }
+            updateLink();
+        }
+
+        function updateLink() {
+            let baseText = "";
+            if (currentPage === 'prodotti') {
+                if (selectedProducts.length > 0) {
+                    baseText = "Ciao Roberto! Ho visto la vostra brochure. Sarei interessato a un'offerta speciale per: " + selectedProducts.join(", ") + ".";
+                } else {
+                    baseText = "Ciao Roberto! Ho visto la vostra brochure e vorrei conoscere le vostre offerte sui prodotti artigianali.";
+                }
+            } else {
+                baseText = "Ciao Roberto! Mi piacerebbe molto venire a trovarvi in azienda e partecipare alle vostre attività in Cilento. Come posso fare?";
+            }
+
+            const finalMsg = encodeURIComponent(baseText);
+            const linkElement = document.getElementById('wa-final-link');
+            linkElement.href = `https://wa.me/393515009647?text=${finalMsg}`;
+            
+            // Cambia etichetta del bottone
+            if (currentPage === 'prodotti' && selectedProducts.length > 0) {
+                linkElement.querySelector('span')?.remove();
+                linkElement.innerHTML = linkElement.innerHTML.split('</svg>')[0] + `</svg> OFFERTA PER ${selectedProducts.length} PRODOTTI`;
+            } else if (currentPage === 'ospitalita') {
+                linkElement.innerHTML = linkElement.innerHTML.split('</svg>')[0] + `</svg> PRENOTA LA TUA VISITA`;
+            } else {
+                linkElement.innerHTML = linkElement.innerHTML.split('</svg>')[0] + `</svg> CHIEDI OFFERTA O VISITA`;
+            }
+        }
+    </script>
+</body>
+</html>
